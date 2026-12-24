@@ -1,0 +1,8 @@
+# Sample goals — one per line. Try:
+#   python3 -m agent_orchestra run "<goal>"
+calculate (128 * 46) + sqrt(144)
+calculate 15% of 240
+summarize: Multi-agent systems divide a hard problem among specialised agents. A planner decomposes the goal into steps. A router assigns each step to the right worker. Workers call tools under strict budgets and rate limits. A verifier checks every result independently before the answer is trusted. Structured traces make the whole run auditable.
+keywords: orchestration routing verification guardrails tracing memory budgets retries
+calculate 6*7; sentiment: a great, fast and reliable system
+notes: Agents that plan, route, act and verify under explicit budgets are easier to trust than a single monolithic prompt. Every decision is traced, every tool call is validated, and failures are reported instead of hidden.

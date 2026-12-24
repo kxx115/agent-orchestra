@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-orchestra"
+version = "1.0.0"
+description = "Stdlib-only multi-agent task orchestration: planner/router/worker/verifier, guardrails, structured trace."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+agent-orchestra = "agent_orchestra.cli:main"
+
+[tool.setuptools]
+packages = ["agent_orchestra"]

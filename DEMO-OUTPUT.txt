@@ -1,0 +1,33 @@
+$ python3 -m agent_orchestra demo
+Run 8c187c20b075  status=completed  plan=rules  verdict=pass (confidence 1.0)
+Goal: calculate (128 * 46) + sqrt(144); summarize: Multi-agent systems divide a hard problem among specialised agents. A planner decomposes the goal into steps. A router assigns each step to the right worker. Workers call tools under strict budgets and rate limits. A verifier checks every result independently before the answer is trusted. Structured traces make the whole run auditable.
+
+Plan & execution:
+  [   done] s1 Calculate (128 * 46) + sqrt(144) -> compute-worker via calculator (attempts=1)
+  [   done] s2 Summarize the provided text -> writer-worker via summarize (attempts=1)
+
+Answer:
+- (128 * 46) + sqrt(144) = 5900
+- Summary: A verifier checks every result independently before the answer is trusted. Structured traces make the whole run auditable.
+
+Budget: steps 2/12, tool calls 2/24, retries 0/8, elapsed 0.0028s
+Trace: 15 structured events {'run.started': 1, 'plan.created': 1, 'route.decided': 2, 'step.started': 2, 'step.completed': 2, 'verify.step': 2, 'state.snapshot': 2, 'verify.run': 1, 'run.finished': 1, 'memory.stored': 1}
+
+$ python3 -m agent_orchestra run calculate 15% of 240
+Run 466bce4d2c35  status=completed  plan=rules  verdict=pass (confidence 1.0)
+Goal: calculate 15% of 240
+
+Plan & execution:
+  [   done] s1 Calculate (15 / 100) * 240 -> compute-worker via calculator (attempts=1)
+
+Answer:
+- (15 / 100) * 240 = 36
+
+Budget: steps 1/12, tool calls 1/24, retries 0/8, elapsed 0.0018s
+Trace: 10 structured events {'run.started': 1, 'plan.created': 1, 'route.decided': 1, 'step.started': 1, 'step.completed': 1, 'verify.step': 1, 'state.snapshot': 1, 'verify.run': 1, 'run.finished': 1, 'memory.stored': 1}
+
+$ python3 -m unittest discover -s tests
+----------------------------------------------------------------------
+Ran 30 tests in 1.562s
+
+OK
